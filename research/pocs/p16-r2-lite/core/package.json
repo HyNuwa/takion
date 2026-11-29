@@ -1,0 +1,31 @@
+{
+  "name": "@takion/p16-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "P16 R2 Lite core: glue around audited libraries for mnemonic, SLIP-10 derivation, device vault and backup file v1.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "bench": "tsx bench/scrypt.bench.ts"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.4.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@scure/base": "2.4.0",
+    "@scure/bip39": "2.4.0",
+    "@solana-program/system": "0.16.0",
+    "@solana/kit": "8.6.0",
+    "micro-key-producer": "0.10.2"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "ed25519-hd-key": "2.0.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format": "r2lite-backup",
+  "version": 1,
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "network": "solana",
+  "derivation": {
+    "scheme": "bip39+slip10-ed25519",
+    "path": "m/44'/501'/0'/0'",
+    "accounts": 1
+  },
+  "addressCheck": "BLeUXTx9thHGT7VJUtF9vHEmfMDgW1nnKZ9UVer2CoLX",
+  "kdf": {
+    "alg": "scrypt",
+    "N": 131072,
+    "r": 8,
+    "p": 1,
+    "dkLen": 32,
+    "salt": "bvOhFH89g2lFRX6VJNZjrg=="
+  },
+  "cipher": {
+    "alg": "AES-256-GCM",
+    "nonce": "x/GOVSQdPAXOhkTI",
+    "aad": "header"
+  },
+  "ciphertext": "biuQEfcNNlN9njq/8XHO+N0JuFmH8wFij6ZpZdrJ2js="
+}

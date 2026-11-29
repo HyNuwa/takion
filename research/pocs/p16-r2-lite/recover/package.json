@@ -1,0 +1,23 @@
+{
+  "name": "r2lite-recover",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent offline recovery tool for R2 Lite backup files (format v1): static recover.html and a Node CLI built from the same code.",
+  "type": "module",
+  "bin": {
+    "r2lite-recover": "dist/recover-cli.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0",
+    "@types/node": "26.6.11",
+    "esbuild": "0.28.2",
+    "jsdom": "29.1.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
