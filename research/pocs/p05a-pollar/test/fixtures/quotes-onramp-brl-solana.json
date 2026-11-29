@@ -1,0 +1,61 @@
+{
+  "_source": "Shape of POST /v3/ramps/quotes 200 from pollar-xyz/pollar@761ed60513 packages/core/src/api/schema.d.ts:15664-15800. Values are invented for an offline test, not a live Pollar answer.",
+  "code": "SDK_RAMPS_QUOTES",
+  "success": true,
+  "content": {
+    "quotes": [
+      {
+        "quoteId": "q_fixture_1",
+        "expiresAt": "2026-11-29T10:15:00.000Z",
+        "amountIn": "57.43",
+        "amountOut": "10.000001",
+        "etaSeconds": 600,
+        "legs": [
+          {
+            "index": 0,
+            "kind": "PROVIDER_ONRAMP",
+            "from": { "kind": "fiat", "currency": "BRL", "rail": "PIX", "country": "BR" },
+            "to": { "kind": "asset", "code": "USDC", "identifier": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN", "chain": "STELLAR" },
+            "amountIn": "57.43",
+            "amountOut": "10.05",
+            "providerFees": [
+              { "beneficiary": "provider", "payer": "user", "settlement": "deducted", "basis": "percent", "basisAmount": "1.5", "basisCurrency": "BRL", "amount": "0.86", "currency": "BRL", "usdValue": "0.15" }
+            ],
+            "fees": [],
+            "etaSeconds": 300,
+            "expiresAt": "2026-11-29T10:15:00.000Z",
+            "wallet": { "chain": "STELLAR", "address": "GBFIXTURE", "mode": "EXTERNAL", "signs": false },
+            "requiredFields": []
+          },
+          {
+            "index": 1,
+            "kind": "BRIDGE",
+            "from": { "kind": "asset", "code": "USDC", "identifier": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN", "chain": "STELLAR" },
+            "to": { "kind": "asset", "code": "USDC", "identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "chain": "SOLANA" },
+            "amountIn": "10.05",
+            "amountOut": "10.000001",
+            "providerFees": [],
+            "fees": [],
+            "etaSeconds": 300,
+            "expiresAt": null,
+            "wallet": { "chain": "SOLANA", "address": "So1FixtureAddress", "mode": "EXTERNAL", "signs": false },
+            "requiredFields": []
+          }
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "legs": [
+          {
+            "index": 0,
+            "kind": "PROVIDER_ONRAMP",
+            "from": { "kind": "fiat", "currency": "ARS", "rail": "HOSTED", "country": "AR" },
+            "to": { "kind": "asset", "code": "ARS", "identifier": "GCLAJ3NUQJPUIXMOP6EEQOOK556X6JUBSQEDGIYN2QD4MBEF3EVKCMDR", "chain": "STELLAR" }
+          }
+        ],
+        "failure": { "code": "SDK_RAMPS_NO_ROUTE", "legIndex": null, "retryable": false, "resolutionOwner": "app", "resolutionAction": "change_amount" }
+      }
+    ]
+  }
+}

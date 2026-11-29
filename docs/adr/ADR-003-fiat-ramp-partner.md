@@ -60,6 +60,20 @@ Accepted, behind the ramp adapter. Known risks recorded so P05a checks them firs
 
 Scope for Pollar now: SDK integration patterns, quotes, routes, and whatever Solana operations it supports with our own signer. Argentine on/off-ramp and QR 3.0 stay on Manteca / Ripio / BlindPay adapters.
 
+### P05a findings (2026-11-29, source-level; live probes pending)
+
+Full evidence: `research/pocs/p05a-pollar/RESULTS.md` (repo `pollar-xyz/pollar@761ed60513`, `@pollar/core@0.12.0`, docs.pollar.xyz).
+
+| Question | Answer | Level |
+|---|---|---|
+| ARS on Solana | **No.** Argentina is Anclap (SEP-24 on Stellar). Docs: "No ramp provider settles natively on Solana"; Solana only via a CCTP bridge leg, "no bridge route is live yet". Supersedes the README reading above (BOB/BRL on Solana may also be unavailable) | 1, 3 |
+| Our own signer | **Yes.** `registerRampSigningHandler` receives `{from, unsignedTransaction}` (base64 v0); payments/swaps/Earn use `WalletAdapter.signSolanaTransaction`. Works with an R2 Lite key, not only Para/MWA. Wallet Standard package is labelled preview | 1, 2 (offline contract test) |
+| Server-side API | Server API v3 with secret `sec_` key + `x-pollar-external-user-id`; **a quote creates the user record** | 3 |
+| Forbidden paths | Social login wallet creation, `set_up_wallet` → Turnkey rail wallet, leg modes other than `EXTERNAL` | 1, 3 |
+| Webhooks | Described in docs, absent from SDK schema ("upcoming") | 1, 3 |
+
+Verdict: Pollar is limited to Server API routes and quotes with `EXTERNAL` signing on corridors that exist; **no Argentine flow on Pollar**. AR ramps and QR go to Manteca / Ripio / BlindPay.
+
 ## Provisional direction (before the user decision above)
 
 - **QR payments**: Manteca (just-in-time funding), with Ripio Sell-and-Pay as the alternative if it supports Solana. BlindPay is out for QR.

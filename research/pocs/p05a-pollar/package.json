@@ -1,0 +1,25 @@
+{
+  "name": "p05a-pollar",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "P05a: what Pollar can do for Takion with our own Solana signer (read-only probes + offline tests).",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "probe:capabilities": "node --env-file-if-exists=../../../.env --experimental-strip-types scripts/probe-capabilities.ts",
+    "probe:quotes": "node --env-file-if-exists=../../../.env --experimental-strip-types scripts/probe-quotes.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@pollar/core": "0.12.0",
+    "@solana/kit": "8.6.0"
+  }
+}
