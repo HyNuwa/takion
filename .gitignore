@@ -1,0 +1,23 @@
+# Secrets: never commit. Copy research/pocs/env.sample to the repo-root .env and fill it locally.
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+android/
+ios/
+coverage/
+
+# POC outputs that may contain partner responses with personal data
+research/pocs/**/out/
+
+# OS / editor
+.DS_Store
+Thumbs.db
