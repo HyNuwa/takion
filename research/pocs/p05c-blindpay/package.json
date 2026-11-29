@@ -1,0 +1,30 @@
+{
+  "name": "p05c-blindpay",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Takion P05c: BlindPay ramp probe (quotes, capabilities), state mapping, webhook verification and Solana delegation inspection.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "probe:quotes": "node --env-file-if-exists=../../../.env --import tsx scripts/probe-quotes.ts",
+    "probe:capabilities": "node --env-file-if-exists=../../../.env --import tsx scripts/probe-capabilities.ts",
+    "probe:delegation-tx": "node --env-file-if-exists=../../../.env --import tsx scripts/probe-delegation-tx.ts",
+    "inspect:tx": "node --import tsx scripts/inspect-tx.ts",
+    "sandbox:writes": "node --env-file-if-exists=../../../.env --import tsx scripts/sandbox-writes.ts"
+  },
+  "dependencies": {
+    "@solana-program/token": "0.18.0",
+    "@solana/kit": "8.6.0",
+    "svix": "2.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

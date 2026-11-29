@@ -19,7 +19,7 @@ Each POC is isolated under `research/pocs/<id>/`, has its own `package.json`, an
 |---|---|---|---|---|
 | T1 | S1, S2 | inline | done | baseline |
 | T2 | S3, S7 | delegated (parallel unit, disjoint surface `research/pocs/p16-r2-lite/`) | in progress | |
-| T3 | S2, S4, S7 | delegated (parallel unit, `research/pocs/p05c-blindpay/`) | in progress | |
+| T3 | S2, S4, S7 | delegated (parallel unit, `research/pocs/p05c-blindpay/`) | done offline (59 tests, tsc clean); live probes pending user | see git log |
 | T4 | S2, S5, S7 | delegated (parallel unit, `research/pocs/p05a-pollar/`) | done offline (58 tests, tsc clean); live probes pending user | see git log |
 | T5 | S6 | — | blocked: Para API key | |
 
@@ -29,3 +29,4 @@ Each POC is isolated under `research/pocs/<id>/`, has its own `package.json`, an
 - L2 (2026-11-29) user: "nombre del proyecto, sip usa alguna de las skills de ser necesario para que este todo claro y delegar tareas a workers"
 - L3 Root `.env` and `.env.example` are read-denied by a local rule; both are git-ignored and were not inspected. Live partner calls are run by the user (`! npm run probe` inside each POC), not by agents.
 - L4 (2026-11-29) T4 result: Pollar has no ARS on Solana (Anclap on Stellar; no live Solana bridge route). External signer works (offline contract test). A quote creates a Pollar user record, so `probe:quotes` is gated by `POLLAR_ALLOW_SANDBOX_WRITES=1`. Env names: `POLLAR_API_KEY` (secret `sec_`), `POLLAR_EXTERNAL_USER_ID`, optional `POLLAR_BASE_URL`. Parent spot check: `npm test` 58 passed. ADR-003 updated.
+- L5 (2026-11-29) T3 result: BlindPay dev instance uses `solana_devnet` + USDB; ARS payin matched by CUIT + exact amount; Solana payout = prepared delegation tx with undocumented instructions (inspector built for the signing guard). Env names: `BLINDPAY_API_KEY`, `BLINDPAY_INSTANCE_ID` (+ optional ids in `env.sample`). Parent spot check: `npm test` 59 passed; two doc claims matched the downloaded docs. ADR-003 updated.

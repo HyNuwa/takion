@@ -74,6 +74,20 @@ Full evidence: `research/pocs/p05a-pollar/RESULTS.md` (repo `pollar-xyz/pollar@7
 
 Verdict: Pollar is limited to Server API routes and quotes with `EXTERNAL` signing on corridors that exist; **no Argentine flow on Pollar**. AR ramps and QR go to Manteca / Ripio / BlindPay.
 
+### P05c findings (2026-11-29, docs-level; live probes pending)
+
+Full evidence: `research/pocs/p05c-blindpay/RESULTS.md` (blindpay.com/docs/llms-full.txt and api.blindpay.com/doc, read 2026-11-29).
+
+| Question | Answer | Level |
+|---|---|---|
+| Sandbox | Development instance: `solana_devnet`, test token **USDB** (devnet mint not published), KYC auto-approved, 40 req/min | 3 |
+| ARS payin | Shared collection account, matched by payer CUIT/CUIL + exact whole-peso amount; `failed` after 30 min; **a late matching deposit revives `failed` → `processing`** | 3 |
+| Quotes | `/quotes/fx`, `/payin-quotes/fx` indicative; binding quotes need a bank account or wallet id; integer cents; 5-min expiry; flat + partner + billing fees + spread; no public rate card | 3 |
+| Solana payout | `POST /prepare-delegate-solana` returns a base64 tx the user signs **and submits**, then `POST /payouts/solana` with the signature. Instructions, delegate, fee payer and revocation **undocumented** → signing guard must inspect it (`src/inspect-payout-tx.ts`); round-up stays `DEFERRED` | 3, 6 |
+| PDA | Delivery undocumented; withdrawal from a PDA likely unsupported | 6 |
+| Refunds | On-chain to the sender or `refund_wallet_address`; `REFUND_IN_PARTNER_BALANCE` not needed | 3 |
+| Webhooks | Svix (`svix-id` stable across retries); no ordering guarantee; event names inconsistent across pages, so map by `status` | 3, 2 (offline tests) |
+
 ## Provisional direction (before the user decision above)
 
 - **QR payments**: Manteca (just-in-time funding), with Ripio Sell-and-Pay as the alternative if it supports Solana. BlindPay is out for QR.
