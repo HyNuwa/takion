@@ -18,7 +18,7 @@ Each POC is isolated under `research/pocs/<id>/`, has its own `package.json`, an
 | ID | Specs | Route | Status | Commit |
 |---|---|---|---|---|
 | T1 | S1, S2 | inline | done | baseline |
-| T2 | S3, S7 | delegated (parallel unit, `research/pocs/p16-r2-lite/`) | automated layers done and verified (B1, B2 fixed); device rows pending | 8cc96cf, a6e5479 |
+| T2 | S3, S7 | delegated (parallel unit, `research/pocs/p16-r2-lite/`) | automated layers done and verified (B1, B2 fixed); device rows pending | d33f42c (lockfiles), 0477b6a (source; native review approved) |
 | T3 | S2, S4, S7 | delegated (parallel unit, `research/pocs/p05c-blindpay/`) | done offline (59 tests, tsc clean); live probes pending user | see git log |
 | T4 | S2, S5, S7 | delegated (parallel unit, `research/pocs/p05a-pollar/`) | done offline (58 tests, tsc clean); live probes pending user | see git log |
 | T5 | S6 | — | blocked: Para API key | |
@@ -34,3 +34,5 @@ Each POC is isolated under `research/pocs/<id>/`, has its own `package.json`, an
 - L7 (2026-11-29) T2 independent verify (commit 8cc96cf): S3 partial, S7 pass, S2 pass. Core crypto, backup v1 and recover tool passed every probe (address reproduced with node:crypto only; malicious kdf params rejected before scrypt; CSP no network). Blockers: B1 restore wipes the vault before the new seal succeeds (parent confirmed `screens.tsx:325-332`); B2 "export the 12 words" screen missing. One correction batch sent to the T2 writer with advisories A1 (CRLF build hash), A2 (backup-confirmed flag, Send gate), A3 (word input IME), A5 (polyfill).
 - L8 (2026-11-29) T2 correction batch: B1 seal-to-new-generation then swap (no wipe before success; unknown errors retryable; confirm before replacing a different wallet); B2 RevealWordsScreen behind vault biometrics. A1/A2/A3/A5 fixed. Parent spot check: recover 6/6, app tsc clean, no stray CR, `wipeVault` removed. Recheck limited to B1/B2 requested.
 - L9 (2026-11-29) T2 recheck at a6e5479: B1 fixed (every failure point keeps the old vault active), B2 fixed. New advisories (follow-ups, not blockers): corrupt active pointer makes `sealVault` throw and blocks restore on that device (`vaultStore.ts:73,106`); v1 item names orphaned; Android seal costs two biometric prompts.
+- L10 (2026-11-29) Native review of the full P16 range failed preflight (`lens_context_budget_exceeded`, lockfiles ~14k lines). User chose to split: local branch rewritten (unpushed) into `d33f42c` lockfiles/icons + `0477b6a` source; trees identical to `backup/p16-before-split`. Review of `0477b6a` (lenses risk, reliability) approved and acknowledged (lineage review-870790c84953f999). Lockfile commit not reviewed by native review.
+- Next: user runs BlindPay/Pollar probes and pastes summaries; P16 device rows on a physical Android (dev build); follow-ups: corrupt-pointer restore lockout, repo-root `.gitattributes`, recover test leaves `/tmp/r2lite-crlf-*` dirs.
