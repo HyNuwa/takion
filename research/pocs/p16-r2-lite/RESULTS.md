@@ -97,6 +97,23 @@ biometric prompt when sealing → Export backup file to Drive → Home shows add
 (one prompt) → Benchmark → add a fingerprint → "Check vault key" → restore screen → restore from file →
 send again → Show recovery words (row 13) → restore another wallet and cancel the prompt (row 4b). Record each result in this file with its level.
 
+## Local Windows build preparation (2026-11-29)
+
+The user reports a Moto G17 with Android 15 and explicitly accepted the Android SDK license.
+Installed the official Command-line Tools 22.0, Platform Tools 37.0.3, Build Tools 37.0.0,
+platform `android-37.0` revision 2 and NDK 27.1.12297006 under the standard local Android SDK path.
+No emulator, system image or Android Studio was installed. The SDK installer exited 0.
+
+Android-only Expo prebuild completed with dotenv disabled and without installing dependencies.
+The generated native project is git-ignored; the checked versioned app/configuration hashes were unchanged.
+The intended ARM64 debug build did **not** start: its disk guard found less than 1 GB free on C:.
+The SDK installation initially used about 3.1 GB; the later drop in free space has no established cause.
+An independent check confirmed the official archive hash, installed package versions, adb and all
+seven unchanged app hashes. The parent repeated `adb version` successfully and removed only the
+temporary installer files (about 156 MB), retaining the SDK. Last observed free space was about 1.7 GB.
+No APK, physical-device result or passing post-install doctor result is claimed. Free disk space before
+resuming Gradle, then run the existing physical-device checklist. ADR-004 remains open.
+
 ## Pinned versions and deviations from the design table
 
 All runtime versions match the design's §3 table (`npm view` on 2026-11-29): `@scure/bip39@2.4.0`,
