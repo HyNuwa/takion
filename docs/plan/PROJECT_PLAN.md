@@ -121,11 +121,11 @@ From `docs/research/cosmos-pay-competitive-report.es.md` (checked against code; 
    - extra instructions unrelated to the operation;
    - amounts bounded by the confirmed quote;
    - simulation with expected balance deltas per account.
-   Simulation is an extra layer, not a guarantee. The guard is a pure module in `packages/solana` with its own tests, and runs both in the app and in the backend.
+   Simulation is an extra layer, not a guarantee. The guard is a pure module in `packages/solana` (now the `takionpay-solana` library, ADR-011) with its own tests, and runs both in the app and in the backend.
 3. **Idle auto-lock** of the vault session.
 4. **Plain naming** of recovery material ("recovery words", "backup file"), never "private key" or "seed" in normal flows.
 
-Repository layout (proposal, to adjust when scaffolding):
+Repository layout: **superseded by [ADR-011](../adr/ADR-011-repository-strategy.md)** (one repository per tool). The original single-repository proposal is kept below for history; ADR-011 maps each folder to its repository (`apps/mobile` → `TakionPay-Wallet`; `apps/api` + `apps/worker` + `packages/domain` + `packages/adapters` → `TakionPay-Server`; `packages/solana` → `takionpay-solana`).
 
 ```text
 apps/mobile        Expo app
